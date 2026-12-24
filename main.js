@@ -285,3 +285,5 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 caption();
+
+console.log(`Click effect credits go to:\thttps://codepen.io/collection/AGZywR`);
