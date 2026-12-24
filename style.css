@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(20px, 5vh, 56px) 6vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #fffaf1;
+  background: #121723;
+  font: 16px Arial, sans-serif;
+  cursor: pointer;
+  --accent: #ffcf72;
+}
+canvas, body::before {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+body::before {
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #050911da, #0509118c 40%, transparent 88%),
+              linear-gradient(#050911aa, transparent 26%, #05091120 65%, #050911cc);
+}
+/* Let the canvas receive background clicks while controls handle their own. */
+header, main, footer { position: relative; z-index: 2; pointer-events: none; }
+button, a, #track { pointer-events: auto; }
+header, footer { display: flex; align-items: center; gap: 12px; }
+header { justify-content: space-between; }
+strong { font-size: 21px; letter-spacing: -.06em; }
+.mark { color: var(--accent); letter-spacing: .04em; margin-right: 6px; }
+a { color: inherit; font-size: 14px; text-underline-offset: 6px; }
+a:hover { color: var(--accent); }
+main { align-self: center; }
+small { font: 12px monospace; letter-spacing: .12em; text-transform: uppercase; }
+#chapter, dialog small { color: var(--accent); }
+h1 {
+  margin: .18em 0 .22em -.05em;
+  font-size: clamp(52px, min(10vw, 15vh), 170px);
+  line-height: .96;
+  letter-spacing: -.075em;
+  white-space: pre-line;
+}
+p { margin: 0; max-width: 38ch; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; }
+button {
+  height: 48px;
+  min-width: 48px;
+  border: 1px solid #ffffff80;
+  border-radius: 100px;
+  background: transparent;
+  color: inherit;
+  font-size: 23px;
+  cursor: pointer;
+}
+#play { width: 120px; font: bold 14px Arial, sans-serif; background: #fffaf1; color: #121723; }
+button:hover, #play:hover { background: var(--accent); color: #121723; border-color: var(--accent); }
+#track { display: flex; flex: 1; margin: 0 2vw; }
+#track button { flex: 1; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; background: transparent; }
+#track button::after { content: ""; display: block; height: 3px; background: #ffffff70; }
+#track button[aria-current="true"]::after, #track button:hover::after { background: var(--accent); }
+#more { margin-top: 1.5em; padding: 0 20px; font: bold 15px Arial, sans-serif; }
+dialog {
+  width: min(92vw, 700px);
+  max-height: 88dvh;
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid #fff3;
+  border-radius: 20px;
+  background: #121723;
+  color: inherit;
+  cursor: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #030712cf; }
+dialog form { display: flex; justify-content: space-between; align-items: center; }
+dialog h2 { margin: .4em 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -.05em; }
+dialog p { max-width: none; font-size: 17px; line-height: 1.5; margin-top: 1em; }
+#stack { margin-top: 0; color: #c7cedc; font-size: 15px; }
+#preview { width: 100%; height: auto; margin-top: 20px; }
+#note { color: var(--accent); }
+dialog p:empty { display: none; }
+@media (max-width: 700px) {
+  footer { gap: 8px; flex-wrap: wrap; }
+  #track { order: -1; flex-basis: 100%; margin: 0; }
+  #track button { height: 32px; }
+  #count { margin: auto; }
+  h1 { font-size: 13vw; }
+}
+#work { display: inline-block; margin-top: 1.3em; font-size: 19px; }
+#work[hidden] { display: none; }
+@media (max-height: 480px) {
+  h1 { font-size: 11vh; }
+  p, #work { font-size: 16px; }
+  #work { margin-top: 8px; }
+  #more { height: 36px; margin-top: 8px; }
+  body { padding-block: 10px; }
+  #track button { height: 20px; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arthur Modyman — 15-second portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <header>
+    <strong><span class="mark" aria-hidden="true">///</span> AM</strong>
+    <a href="https://portfolio.es9.app/" target="_blank" rel="noopener">Full portfolio ↗</a>
+  </header>
+  <main aria-live="polite">
+    <div id="copy">
+      <small id="chapter"></small>
+      <h1></h1>
+      <p id="line"></p>
+    </div>
+    <button type="button" id="more" aria-haspopup="dialog" aria-controls="details" hidden>Project details &nbsp; +</button>
+    <a id="work" href="https://portfolio.es9.app/" hidden>Explore my work ↗</a>
+  </main>
+  <footer>
+    <button id="play">▶ &nbsp; Play 15s</button>
+    <nav id="track" aria-label="Jump to slide"></nav>
+    <small id="count"></small>
+    <button id="prev" aria-label="Previous slide">←</button>
+    <button id="next" aria-label="Next slide">→</button>
+  </footer>
+  <dialog id="details" aria-labelledby="project-name">
+    <form method="dialog">
+      <small>Project details</small>
+      <button aria-label="Close project details" autofocus>×</button>
+    </form>
+    <h2 id="project-name"></h2>
+    <p id="stack"></p>
+    <img id="preview" alt="">
+    <div id="description"></div>
+    <p id="note"></p>
+  </dialog>
+</body>
+</html>
