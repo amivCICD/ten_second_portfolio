@@ -95,9 +95,16 @@ const projects = [
   },
 ];
 
+const playbackSeconds = 10;
 const profile = { chapter: 'Software Engineer', title: 'Arthur\nModyman' };
 const slides = [
-  { ...profile, line: 'Nine projects in 15 seconds.', src: projects[4].src },
+  {
+    ...profile,
+    line: `Nine projects in ${playbackSeconds} seconds.`,
+    src: 'photos/art-439kb.jpg',
+    positionX: .72,
+    positionY: .4,
+  },
   ...projects,
   { ...profile, line: 'Want the full story?', src: projects[2].src },
 ];
@@ -108,6 +115,8 @@ const ctx = canvas.getContext('2d', { alpha: false });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const details = $('#details');
 const more = $('#more');
+const play = $('#play');
+const playLabel = play.textContent;
 const photos = slides.map(({ src }) => {
   const photo = new Image();
   photo.onload = () => { if (photo === photos[current] && !frame) draw(current); };
@@ -153,6 +162,7 @@ more.onclick = () => {
 
 function caption() {
   const { chapter, title, line, details } = slides[current];
+  document.body.classList.toggle('intro', current === 0);
   $('#chapter').textContent = chapter;
   $('h1').textContent = title;
   $('#line').textContent = line;
@@ -204,14 +214,17 @@ function draw(index, strength = 0, opacity = 1) {
   // Clear the previous frame behind transparent areas of the PNGs.
   if (strength === 0) ctx.clearRect(0, 0, w, h);
   const fit = Math.max(w / img.width, h / img.height);
+  const { positionX = .5, positionY = .5 } = slides[index];
+  const left = (w - img.width * fit) * positionX;
+  const top = (h - img.height * fit) * positionY;
   const samples = strength ? 16 : 1;
   for (let i = 0; i < samples; i++) {
     const t = (i + .5) / samples;
     const zoom = strength < 0 ? 1 - strength * t : 1 / (1 - t * strength);
     const weight = samples === 1 ? 1 : 6 * t * (1 - t) / samples;
     ctx.globalAlpha = opacity * weight;
-    ctx.drawImage(img, (w - img.width * fit * zoom) / 2 + (x - .5) * w * (1 - zoom),
-      (h - img.height * fit * zoom) / 2 + (y - .5) * h * (1 - zoom),
+    ctx.drawImage(img, left * zoom + x * w * (1 - zoom),
+      top * zoom + y * h * (1 - zoom),
       img.width * fit * zoom, img.height * fit * zoom);
   }
   ctx.globalAlpha = 1;
@@ -243,19 +256,27 @@ function show(index) {
 }
 
 function stop() {
-  clearInterval(timer);
+  clearTimeout(timer);
   timer = null;
-  $('#play').textContent = '▶  Play 15s';
+  play.textContent = playLabel;
 }
 
-$('#play').onclick = () => {
+play.onclick = () => {
   if (timer) return stop();
-  $('#play').textContent = '■  Stop';
+  play.textContent = '■ Stop';
   // Give the intro and nine projects equal time, then hold the closing link.
-  timer = setInterval(() => {
-    show(current + 1);
-    if (current === slides.length - 1) stop();
-  }, 15000 / (slides.length - 1));
+  const start = performance.now();
+  const slideMs = playbackSeconds * 1000 / (slides.length - 1);
+  function schedule(index) {
+    // Measure from Play so a late frame doesn't delay the rest of the tour.
+    const delay = start + index * slideMs - performance.now();
+    timer = setTimeout(() => {
+      show(index);
+      if (index === slides.length - 1) stop();
+      else schedule(index + 1);
+    }, delay);
+  }
+  schedule(1);
   if (current) show(0);
 };
 
